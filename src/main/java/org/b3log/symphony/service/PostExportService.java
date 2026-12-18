@@ -190,8 +190,10 @@ public class PostExportService {
 
             final File zipFile = ZipUtil.zip(localFile);
 
-            final FileInputStream inputStream = new FileInputStream(zipFile);
-            final byte[] zipData = IOUtils.toByteArray(inputStream);
+            final byte[] zipData;
+            try (final FileInputStream inputStream = new FileInputStream(zipFile)) {
+                zipData = IOUtils.toByteArray(inputStream);
+            }
 
             if (Symphonys.QN_ENABLED) {
                 final Auth auth = Auth.create(Symphonys.UPLOAD_QINIU_AK, Symphonys.UPLOAD_QINIU_SK);
