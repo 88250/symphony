@@ -113,7 +113,9 @@ public final class Symphonys {
                 resourceAsStream = Latkes.class.getResourceAsStream("/symphony.properties");
             }
 
-            CFG.load(resourceAsStream);
+            try (resourceAsStream) {
+                CFG.load(resourceAsStream);
+            }
         } catch (final Exception e) {
             LOGGER.log(Level.ERROR, "Loads symphony.properties failed, exited", e);
 
