@@ -121,7 +121,10 @@ public class FileUploadProcessor {
                 return;
             }
 
-            final byte[] data = IOUtils.toByteArray(new FileInputStream(path));
+            final byte[] data;
+            try (final FileInputStream in = new FileInputStream(path)) {
+                data = IOUtils.toByteArray(in);
+            }
 
             final String ifNoneMatch = context.header("If-None-Match");
             final String etag = "\"" + DigestUtils.md5Hex(new String(data)) + "\"";
