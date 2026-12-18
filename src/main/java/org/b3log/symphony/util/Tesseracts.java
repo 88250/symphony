@@ -43,7 +43,9 @@ public final class Tesseracts {
     public static String recognizeCharacter(final String imagePath) {
         try {
             Execs.exec(new String[]{"sh", "-c", "tesseract " + imagePath + " " + imagePath + " -l chi_sim --psm 8"}, 1000 * 3);
-            return StringUtils.trim(IOUtils.toString(new FileInputStream(imagePath + ".txt"), StandardCharsets.UTF_8));
+            try (final FileInputStream in = new FileInputStream(imagePath + ".txt")) {
+                return StringUtils.trim(IOUtils.toString(in, StandardCharsets.UTF_8));
+            }
         } catch (final Exception e) {
             return "";
         }
